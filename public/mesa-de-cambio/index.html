@@ -312,13 +312,13 @@
         <h3>Cotações de hoje</h3>
         <p>O valor do diamond no market oscila, então informe a faixa em que ele costuma sair.</p>
         <div class="fields">
-          <div class="f"><label for="pKk">KK direto — R$ por KK</label><input type="number" id="pKk" min="0" step="0.01"></div>
-          <div class="f"><label for="pDdResale">Diamond na revenda — R$ cada</label><input type="number" id="pDdResale" min="0" step="0.01"></div>
-          <div class="f"><label for="pDdOficial">Valor do Diamond na compra oficial — R$ cada <span class="fixo-tag">fixo</span></label><input type="number" id="pDdOficial" min="0" step="0.01" readonly aria-readonly="true" tabindex="-1"></div>
-          <div class="f"><label for="pDesconto">Desconto da loja oficial — %</label><input type="number" id="pDesconto" min="0" max="100" step="1"></div>
-          <div class="f"><label for="pMktMin">Diamond no market, mínimo — K</label><input type="text" id="pMktMin" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="ex.: 263"></div>
-          <div class="f"><label for="pMktMax">Diamond no market, máximo — K</label><input type="text" id="pMktMax" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="ex.: 275"></div>
-          <div class="f w"><label for="pUnit">1 KK equivale a quantos K</label><input type="number" id="pUnit" min="1" step="1"></div>
+          <div class="f"><label for="pKk">Quanto o KK vale em reais?</label><input type="number" id="pKk" min="0" step="0.01"></div>
+          <div class="f"><label for="pDdResale">Quanto cada DD vale em reais?</label><input type="number" id="pDdResale" min="0" step="0.01"></div>
+          <div class="f"><label for="pDdOficial">1 real compra quantos DDs na loja oficial? <span class="fixo-tag">fixo</span></label><input type="number" id="pDdOficial" min="0" step="0.01" readonly aria-readonly="true" tabindex="-1"></div>
+          <div class="f"><label for="pDesconto">Desconto da loja oficial — % <span class="fixo-tag">fixo</span></label><input type="number" id="pDesconto" min="0" max="100" step="1" readonly aria-readonly="true" tabindex="-1"></div>
+          <div class="f"><label for="pMktMin">Valor mais baixo do DD dentro do jogo</label><input type="text" id="pMktMin" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="ex.: 263"></div>
+          <div class="f"><label for="pMktMax">Valor mais alto do DD no market do jogo</label><input type="text" id="pMktMax" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="ex.: 275"></div>
+          <div class="f w" style="display:none"><label for="pUnit">1 KK equivale a quantos K</label><input type="number" id="pUnit" min="1" step="1" readonly aria-readonly="true" tabindex="-1"></div>
         </div>
       </div>
 
@@ -352,7 +352,7 @@
       <li><b>Doação com cartão</b> — o preço por diamond é o da loja oficial, mas você recebe diamond extra pela faixa em que a compra cai, somado ao bônus do código de streamer quando marcado.</li>
       <li>Quando você pede uma quantidade de KK, cada faixa de bônus é testada e fica a compra mais barata que atinge a meta — às vezes comprar um pouco a mais para subir de faixa sai por menos.</li>
       <li><b>Lucro revendendo</b> — o diamond é comprado em reais, vendido no market por KK, e esse KK é vendido de volta por reais a outro player. O que decide se fecha no positivo é o valor do diamond no market: abaixo do ponto de virada mostrado, a operação dá prejuízo.</li>
-      <li><b>Comprar diamond com KK</b> — o KK que você tem vira K (1 KK = o valor de "1 KK equivale a quantos K") e é dividido pelo valor do diamond no market, no mínimo e no máximo da faixa. Só conta diamond inteiro; o que não fecha um diamond aparece como sobra.</li>
+      <li><b>Comprar diamond com KK</b> — o KK que você tem vira K (1 KK = 1.000.000 K) e é dividido pelo valor do diamond no market, no mínimo e no máximo da faixa. Só conta diamond inteiro; o que não fecha um diamond aparece como sobra.</li>
       <li>A rota vencedora é escolhida pelo meio da faixa do market, não pelo melhor caso.</li>
     </ul>
     <details class="io">
@@ -397,9 +397,9 @@
   };
 
   // o que foi preenchido fica guardado neste navegador e volta ao abrir a mesa de novo
-  // (as regras do jogo, como faixas de bônus e preço oficial, não são guardadas)
+  // (as regras do jogo, como faixas de bônus, preço oficial, desconto oficial e 1 KK = 1.000.000 K, não são guardadas)
   var CHAVE_MESA="pkahub-mesa";
-  var GUARDAR=["pKk","pDdResale","pDesconto","pMktMin","pMktMax","pUnit","useStreamer","pMktProfit","pKkSell",
+  var GUARDAR=["pKk","pDdResale","pMktMin","pMktMax","useStreamer","pMktProfit","pKkSell",
                "mode","amountReais","amountKk","amountKkTenho","capital"];
   try{
     var salvo=JSON.parse(localStorage.getItem(CHAVE_MESA)||"null");
@@ -896,6 +896,8 @@
     try{
       var o=JSON.parse(box.value);
       Object.assign(state,o);
+      // valores fixos do jogo não mudam por texto colado
+      state.pDdOficial=1.00; state.pDesconto=10; state.pUnit=1000000;
       ["pKk","pDdResale","pDdOficial","pDesconto","pMktMin","pMktMax","pUnit","pMktProfit","pKkSell"]
         .forEach(function(k){ document.getElementById(k).value=mostrar(k); });
       chk.checked=state.useStreamer;

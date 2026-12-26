@@ -88,6 +88,8 @@ thead th{background:var(--head);}
 .vn-cfg .fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 16px;background:var(--slab-hi);padding:14px 16px;}
 .vn-cfg .fields .f,.vn-cfg .fields .f.w{width:auto;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;}
 .vn-cfg .fields .f label{margin-bottom:6px;}
+/* faixa do market ocupa a segunda linha inteira, sem buraco no fim */
+.vn-cfg .fields .f:has(#pMktMin),.vn-cfg .fields .f:has(#pMktMax){grid-column:span 2;}
 .vn-grupos > .group.vn-oculto{display:none;}
 .vn-grupos > .group:nth-child(2){grid-column:1/-1;}
 .vn-grupos > .group:nth-child(2) .tiers{grid-template-columns:repeat(4,minmax(0,1fr));}
@@ -126,6 +128,7 @@ details[open] > :not(summary){animation:vn-aparece .25s ease both;}
   .config-wrap.vn-cfg{padding:14px 14px 2px;}
   .vn-grupos{grid-template-columns:minmax(0,1fr);}
   .vn-cfg .fields{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .vn-cfg .fields .f:has(#pMktMin),.vn-cfg .fields .f:has(#pMktMax){grid-column:auto;}
   .vn-cfg .tiers,.vn-grupos > .group:nth-child(2) .tiers{grid-template-columns:minmax(0,1fr);}
   .masthead{position:relative;padding-right:48px;}
   .vn-tema{position:absolute;top:22px;right:0;padding:0;width:38px;justify-content:center;}
